@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Monolingual English Glossary of Contemporary Queer Slang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #F7E7EE;
+  --pink-deep: #F0D5E2;
+  --card: #FFFBFD;
+  --ink: #2B2230;
+  --ink-soft: #7A6873;
+  --plum: #6B2544;
+  --plum-deep: #4E1A32;
+  --rule: #E8C9D8;
+  --gold: #B98A5E;
+  --shadow: rgba(107, 37, 68, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pink);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- A-Z sidebar ---------- */
+
+.az-rail {
+  background: var(--pink-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0;
+  gap: 2px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--rule);
+}
+
+.az-letter {
+  width: 32px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--plum);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.az-letter:hover:not(:disabled) { background: var(--card); }
+.az-letter:disabled { color: #D8B9C8; cursor: default; }
+
+/* ---------- Main ---------- */
+
+.main {
+  padding: 36px 28px 80px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.masthead {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.masthead .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.masthead h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--plum-deep);
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+
+.masthead p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Search ---------- */
+
+.search-wrap {
+  position: relative;
+  margin: 0 auto 10px;
+  max-width: 520px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 44px 14px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  color: var(--ink);
+  outline: none;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.search-input:focus { border-color: var(--plum); }
+
+.search-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  pointer-events: none;
+  font-size: 16px;
+}
+
+.autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  overflow: hidden;
+  z-index: 20;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.autocomplete-item {
+  padding: 10px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.autocomplete-item:hover { background: var(--pink); }
+
+.autocomplete-item .aw { font-family: 'Fraunces', serif; font-weight: 600; color: var(--plum); }
+.autocomplete-item .apos { color: var(--ink-soft); font-size: 12px; font-style: italic; }
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.08s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--plum); color: #fff; }
+.btn-primary:hover { background: var(--plum-deep); }
+.btn-outline { background: var(--card); color: var(--plum); border-color: var(--rule); }
+.btn-outline:hover { background: var(--pink); }
+
+.count-line {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  margin-bottom: 22px;
+}
+
+/* ---------- Letter sections ---------- */
+
+.letter-section { scroll-margin-top: 20px; margin-bottom: 8px; }
+
+.letter-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 6px;
+  margin: 30px 0 14px;
+}
+
+/* ---------- Entry card ---------- */
+
+.entry-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.entry-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.entry-word {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--plum-deep);
+}
+
+.entry-pos {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--gold);
+  background: var(--pink);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.entry-actions { margin-left: auto; display: flex; gap: 6px; }
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.icon-btn:hover { background: var(--pink); color: var(--plum); }
+
+.entry-pron {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.entry-def {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.entry-examples {
+  border-left: 3px solid var(--rule);
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example-line {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.example-citation {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.cross-refs {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cross-refs .label {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chip {
+  font-size: 12.5px;
+  background: var(--pink);
+  color: var(--plum);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+}
+.chip:hover { background: var(--pink-deep); }
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 60px 20px;
+  font-size: 14px;
+}
+
+/* ---------- Modal (add/edit form) ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 34, 48, 0.35);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 26px 26px 20px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(43,34,48,0.25);
+}
+
+.modal h2 {
+  font-family: 'Fraunces', serif;
+  color: var(--plum-deep);
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.field-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+.field label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.field input, .field textarea, .field select {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--plum); }
+.field textarea { resize: vertical; font-family: 'Inter', sans-serif; }
+
+.example-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.example-row input { flex: 1; }
+.example-row .cite-input { flex: 0 0 160px; }
+
+.remove-ex {
+  border: none;
+  background: var(--pink);
+  color: var(--plum);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.help-text { font-size: 12px; color: var(--ink-soft); margin: -6px 0 10px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .app { grid-template-columns: 1fr; }
+  .az-rail {
+    position: sticky;
+    top: 0;
+    height: auto;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px 8px;
+    z-index: 10;
+  }
+  .main { padding: 20px 14px 60px; }
+  .masthead h1 { font-size: 26px; }
+  .field-row { flex-direction: column; }
+  .example-row { flex-direction: column; }
+  .example-row .cite-input { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="az-rail" id="azRail"></nav>
+
+  <main class="main">
+    <div class="masthead">
+      <h1>A Monolingual English Glossary<br/>of Contemporary Queer Slang</h1>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="text" placeholder="Search the glossary&hellip;" autocomplete="off" />
+      <span class="search-icon">&#128269;</span>
+      <div id="autocomplete" class="autocomplete" style="display:none;"></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" id="addEntryBtn">+ Add Entry</button>
+    </div>
+
+    <p class="count-line" id="countLine"></p>
+
+    <div id="entriesContainer"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+// =====================================================================
+// SEED DATA — transcribed from the thesis appendix
+// =====================================================================
+const SEED_ENTRIES = [
+  {id:"bear-n", headword:"bear", pos:"n", pron_us:"/bɛr/", pron_uk:"/beə/",
+   definition:"A term used in the gay community, typically used to denote a man with a larger body and lots of body hair.",
+   examples:[
+     {text:"Today's bear community even discriminates against the guys that don't fit into the \"musclebear\" shape.", citation:"Fabs, 2017, Archer Magazine comments"},
+     {text:"To me, being a bear is about accepting one's body, whether it is larger, more hirsute, or unconventional, and celebrating those of others.", citation:"Connell, 2018, Archer Magazine"}
+   ], cross_refs:["cub","otter"]},
+
+  {id:"bottom-n", headword:"bottom", pos:"n", pron_us:"/ˈbɑt̬.əm/", pron_uk:"/ˈbɒt.əm/",
+   definition:"A person who takes the receptive role during anal sex, originally used as a term in the gay male community, but also used by other queer community members to indicate a passive or receptive role during sex.",
+   examples:[
+     {text:"It takes the dominance of the top to \"awaken\" the bottom's desire by essentially seducing the bottom into submission.", citation:"Cole, 2018, Archer Magazine"},
+     {text:"Stressing about my masculinity and of people assuming that I'm a submissive bottom is nothing compared to what some people still have to put up with every day.", citation:"S, 2018, Archer Magazine"},
+     {text:"Then, no: long after that, it was tops and bottoms, and thinking about what you were doing sexually, what you were into.", citation:"Creece, 2018, Archer Magazine"}
+   ], cross_refs:["top","vers"]},
+
+  {id:"bottom-v", headword:"bottom", pos:"v", pron_us:"/ˈbɑt̬.əm/", pron_uk:"/ˈbɒt.əm/",
+   definition:"To take the receptive role during anal sex, or a passive role during sex.",
+   examples:[
+     {text:"In a male-dominated society, to bottom is to be dominated like a woman.", citation:"Kagan, 2016, Archer Magazine"},
+     {text:"If anal play is part of your fantasy, you'll also need to learn how to bottom safely and comfortably.", citation:"Cheves, 2026, Out Magazine"},
+     {text:"Can you still bottom while taking Ozempic?", citation:"Messman-Rucker, 2026, Out Magazine"}
+   ], cross_refs:["top","vers"]},
+
+  {id:"butch-n", headword:"butch", pos:"n", pron_us:"/bʌtʃ/", pron_uk:"/bʌtʃ/",
+   definition:"A queer identity associated with masculinity, mostly in the lesbian community but also used by other members of the queer community. The term may describe appearance, gender expression, or social role.",
+   examples:[
+     {text:"He's at once both butch and femme", citation:"Roth, 2014, Queerspace Magazine"},
+     {text:"I identified as butch, but I always felt like I was hiding something.", citation:"Creece, 2025, Archer Magazine"},
+     {text:"She appears to be a super butch woman who we see for a split second, and she's scowling.", citation:"Ison, 2014, Archer Magazine"},
+     {text:"Sexualised bodies are typically synonymous with the production and performance of archetypes: the butch lesbian, the leather bear, the undiscerning bisexual, the hung black guy.", citation:"Zahyr, 2017, Archer Magazine"}
+   ], cross_refs:["femme","masc"]},
+
+  {id:"cishet-n", headword:"cishet", pos:"n", pron_us:"/sɪs/", pron_uk:"/sɪs/",
+   definition:"Short for cisgender heterosexual, a person who is aligned with their gender at birth and has attraction to the opposite sex.",
+   examples:[
+     {text:"There is a fine line between empathy and erasure, and it's important that cishet folk remember that.", citation:"Muscat, 2014, Archer Magazine"},
+     {text:"This occurs when a cishet (cisgender and heterosexual) person claims to completely empathise with the struggles of LGBTI individuals.", citation:"Muscat, 2014, Archer Magazine"},
+     {text:"On the other hand, it's a little sexist to assume all relationships orbit around a cishet man.", citation:"Walker, 2023, Archer Magazine"}
+   ], cross_refs:["queer"]},
+
+  {id:"cub-n", headword:"cub", pos:"n", pron_us:"/kʌb/", pron_uk:"/kʌb/",
+   definition:"A term used to denote a person with a larger body and a lot of body hair, originally used in the gay male community, similar to a bear but with a smaller body frame, and usually younger in age.",
+   examples:[
+     {text:"Bear culture has exploded since then - they even have their own flag, events, and cruises - and at this point, there is a whole glossary of bear vocabulary, including \"cubs\" (younger bears, often with a smaller frame), \"otters\" (a slimmer and less hairy bear), \"grizzly\" (a bear who is large, tall, and usually dominant), and even \"lesbian bears\" (yes, they exist).", citation:"Messman-Rucker, 2026, Out Magazine"},
+     {text:"Chicago Bear & Cub Contest ToucheChicago (6412 N Clark St) Cheer on your favorite contestants and witness the premiere of the Mr. Chicago Bear and Chicago Cub Contest!", citation:"Starker, 2017, Queerspace Magazine"}
+   ], cross_refs:["bear","otter"]},
+
+  {id:"clock-v", headword:"clock", pos:"v", pron_us:"/klɑk/", pron_uk:"/klɒk/",
+   definition:"To recognize or identify something about someone, often used in ballroom and drag communities, but also used in mainstream speech.",
+   examples:[
+     {text:"In trans vernacular, \"clocked\" has traditionally been bad news.", citation:"Javellana Restar, 2016, Out Magazine"},
+     {text:"Michelle Visage clocked Chi Chi for sounding too much like John Wayne and encouraged her to use her usual country accent.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"Yeah, interestingly, I don't necessarily know if people would sort of clock me as a gay dude early on.", citation:"Sim, 2025, Out Magazine"}
+   ], cross_refs:[]},
+
+  {id:"dom-n", headword:"dom", pos:"n", pron_us:"/dɑm/", pron_uk:"/dɒm/",
+   definition:"Term for a person who is dominant in a relationship or during sex, mostly used in BDSM (bondage, discipline, dominance, submission, sadism, masochism) relationships, and on queer dating platforms to indicate the sexual or relational power dynamic.",
+   examples:[
+     {text:"Can I be a sub for a gay dom?", citation:"Cheves, 2026, Out Magazine"},
+     {text:"We watch an experienced sub/dom couple for the longest time.", citation:"Esmé, 2019, Archer Magazine"},
+     {text:"Turns out, he'd had prior experience in long-distance dom/sub relationships.", citation:"Gray, 2020, Archer Magazine"},
+     {text:"A month later, I started dating my Dungeon Master, and this bloomed into a loving sub/dom relationship.", citation:"Hannah, 2020, Archer Magazine"}
+   ], cross_refs:["sub"]},
+
+  {id:"dyke-n", headword:"dyke", pos:"n", pron_us:"/daɪk/", pron_uk:"/daɪk/",
+   definition:"A term denoting a lesbian, originally used as an offensive, derogatory term towards homosexual women, but now positively reclaimed by the lesbian community, although it might still carry negative connotation depending on the social context.",
+   examples:[
+     {text:"Transmascs know how to please a dyke.", citation:"2020, Archer Magazine"},
+     {text:"The song celebrates dyke love, with no ambiguity.", citation:"Lux, 2019, Archer Magazine"},
+     {text:"Dyke culture has evolved and now doesn't just belong to women.", citation:"2020, Archer Magazine"},
+     {text:"And then only recently I've kind of been drawn more towards being a dyke, honestly.", citation:"Hu, 2020, Archer Magazine"},
+     {text:"We're still waiting on a dyke for a president - not just a lesbian, but a good, honest dyke.", citation:"White, 2024, Archer Magazine"}
+   ], cross_refs:["butch","queer"]},
+
+  {id:"fem-n", headword:"fem", pos:"n", pron_us:"/fɛm/", pron_uk:"/fɛm/",
+   definition:"Shorter version for femme: a person who looks or identifies as feminine, mostly used in the lesbian community to describe feminine gender expression, but also used by other members of the queer community as an identifying term.",
+   examples:[
+     {text:"I was dressed fem but identify masc, so having that option alleviated any anxiety.", citation:"Hunter, 2025, Archer Magazine"},
+     {text:"These terms organise LGBT people into categories like masc/fem, top/bottom, or more specific identities like Daddy or twink.", citation:"Hughes, 2017, Archer Magazine"},
+     {text:"Comparatively, Smith discusses how other spaces often use \"'male' and 'female' categories, or even 'masc' and 'fem' [only], in an attempt to be more inclusive.\"", citation:"Hunter, 2025, Archer Magazine"}
+   ], cross_refs:["femme","masc"]},
+
+  {id:"femme-n", headword:"femme", pos:"n", pron_us:"/fɛm/", pron_uk:"/fɛm/",
+   definition:"A person who looks or identifies as feminine, mostly used in the lesbian community to describe feminine gender expression, but is also used by other members of the queer community as an identifying term.",
+   examples:[
+     {text:"If we're talking categories of physical attributes, they're bois, femmes, trans, butches, sporty ladies, bookish ladies, hippies, the list could go on forever.", citation:"Webeck, 2014, Archer Magazine"},
+     {text:"I am mostly free from the horrors of everyday sexism because I'm not femme enough, but experience neither male privilege nor overt transphobia because my masculinity is so femme.", citation:"Hopkins, 2015, Archer Magazine"},
+     {text:"The safest space of all is created by having all sorts of wonderful queer people around; by engaging with a community that loves and supports each other; by encouraging people to be themselves, whether that's femme or butch or somewhere in between.", citation:"Thomas, 2015, Archer Magazine"}
+   ], cross_refs:["fem","butch"]},
+
+  {id:"fierce-adj", headword:"fierce", pos:"adj", pron_us:"/fɪrs/", pron_uk:"/fɪəs/",
+   definition:"A term expressing confidence and an unapologetic attitude, widely used in the ballroom and drag community for describing a person with such characteristics, but can also be used in mainstream speech.",
+   examples:[
+     {text:"I became fiercer, stronger, clearer.", citation:"Anthony, 2025, Archer Magazine"},
+     {text:"Model Lana Faye prepares some fierce attitude between shots.", citation:"2025, Archer Magazine"},
+     {text:"I love being fierce, don't get me wrong.", citation:"Quinn, 2019, Archer Magazine"},
+     {text:"She existed with a kind of fierce vulnerability that was revolutionary.", citation:"Chapman, 2017, Queerspace Magazine"},
+     {text:"So our family changes, although my mothering remains fierce.", citation:"Lorente, 2019, Archer Magazine"}
+   ], cross_refs:["slay","serve"]},
+
+  {id:"folx-n", headword:"folx", pos:"n", pron_us:"/foʊks/", pron_uk:"/fəʊks/",
+   definition:"An alternative spelling of folks, used as an inclusive queer term.",
+   examples:[
+     {text:"Body boundaries aren't just for trans and non-binary folx.", citation:"Prost, 2017, Queerspace Magazine"},
+     {text:"Remember that being misgendered is not the same slight for trans folx as it is for cis folks.", citation:"Sanchez, 2017, Queerspace Magazine"},
+     {text:"This article is inspired by that person in hopes of helping folx like them.", citation:"Prost, 2017, Queerspace Magazine"},
+     {text:"A lot of neuroqueer folx were commenting, saying they had similar experiences of hypersexuality and how unmasking has undone what was informing that.", citation:"Spleen, 2019, Archer Magazine"}
+   ], cross_refs:["queer"]},
+
+  {id:"gag-v", headword:"gag", pos:"v", pron_us:"/ɡæɡ/", pron_uk:"/ɡæɡ/",
+   definition:"A term used to describe someone being shocked or impressed, widely used in the ballroom and drag community and among other members of the queer community, although it is also used in mainstream speech.",
+   examples:[
+     {text:"Even RuPaul was gagged over the elimination.", citation:"Sim, 2026, Out Magazine"},
+     {text:"Oddly gagged everyone with sickening dance moves and a headpiece that featured a two-sided design.", citation:"Sim, 2026, Out Magazine"},
+     {text:"Get ready to gag!", citation:"Cornish, 2026, Out Magazine"},
+     {text:"The show certainly gagged viewers with the eliminations that we're about to list.", citation:"Sim, 2026, Out Magazine"}
+   ], cross_refs:["slay","serve"]},
+
+  {id:"gloryhole-v", headword:"Gloryhole", pos:"v", pron_us:"/ɡlɔːri hoʊl/", pron_uk:"/ɡlɔːri həʊl/",
+   definition:"A hole cut into a wall or in a partition for engaging in anonymous sex, sometimes used for cruising in the queer community.",
+   examples:[
+     {text:"This wasn't the first time someone has pushed back on showcasing a gloryhole in Australia's cultural history.", citation:"Cañita, 2025, Archer Magazine"},
+     {text:"In 2018, the Western Australian Museum acquired a Gosnells train station toilet door with a gloryhole cut into it.", citation:"Cañita, 2025, Archer Magazine"},
+     {text:"I took my time explaining my practice to them, and how it extended our knowledge about the functions of a gloryhole.", citation:"Cañita, 2025, Archer Magazine"},
+     {text:"I sat in a cubicle that featured a large hole in the partition between the stalls - a gloryhole. I sat there - terrified a spider would drop on my head - and waited for what felt like hours.", citation:"Alfierri, 2025, Archer Magazine"}
+   ], cross_refs:[]},
+
+  {id:"jock-n", headword:"Jock", pos:"n", pron_us:"/dʒɑk/", pron_uk:"/dʒɒk/",
+   definition:"A term used in the gay male community to denote an athletic man, also used outside the community in mainstream speech to denote an athletic man in general.",
+   examples:[
+     {text:"When I 'came out', I was relatively late to the game, and I dove headfirst deep into the world of tops, bottoms, verses, bears, subs, doms, otters, leather daddies, twinks, twunks, and jocks (I never realised just how much queer people love their labels!).", citation:"Julian, 2025, Archer Magazine"},
+     {text:"He does not conform to the stereotype of a queer-coded villain or a Jock Bully whose vicious homophobia is a front for being closeted.", citation:"Creece, 2018, Archer Magazine"}
+   ], cross_refs:["twink","twunk"]},
+
+  {id:"kiki-v", headword:"kiki", pos:"v", pron_us:"/kiːki/", pron_uk:"/kiːki/",
+   definition:"To have a casual conversation, gossip, or social gathering, mostly used in the queer community, especially in the ballroom and drag communities.",
+   examples:[
+     {text:"While Ru sat Kim down to kiki, we learned that Kim still has not come out to her mom as a drag queen, even after she first began filming the show a year ago.", citation:"Crawford, 2017, Queerspace Magazine"},
+     {text:"After the studio rehearsals, the queens began their usual kiki while painting their faces and prepping their looks.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"Like we talk 100 times a day because of band business. We also have a CAN I HAVE A 5 MINUTE FRIEND TIME clause in it that we both take advantage of all the time, and then we just want to kiki, eat pie, and giggle for like an hour.", citation:"Roth, 2016, Queerspace Magazine"},
+     {text:"I managed to get a one-on-one with Ali to give me their play-by-play of the Black Queer Hip-Hop artist experience, LA edition, as we kiki over our shared experiences of the game.", citation:"Johnson, 2016, Queerspace Magazine"}
+   ], cross_refs:["tea","shade"]},
+
+  {id:"latinx-n", headword:"Latinx", pos:"n", pron_us:"/ləˈtiːneks/", pron_uk:"/ləˈtiːneks/",
+   definition:"Gender-neutral umbrella term for people of Latin heritage, often used in a queer context, but also acknowledged outside the queer community.",
+   examples:[
+     {text:"We're fostering a community where Latinx can meet, exchange ideas, and grow.", citation:"Starker, 2016, Queerspace Magazine"},
+     {text:"Attendees are also invited to share their experiences and network with the Latinx in Gaming community.", citation:"Roth, 2019, Queerspace Magazine"},
+     {text:"I'm Mexican, I'm a non-binary person of colour, I'm Latinx. I'd like to start by acknowledging the traditional custodians of the land on which we meet today and pay my respects to their elders, past and present.", citation:"Sanchez, 2016, Archer Magazine"},
+     {text:"You prove your manhood through machismo, the Latinx gender performance of hyper masculinity.", citation:"Zavarce C, 2017, Archer Magazine"}
+   ], cross_refs:[]},
+
+  {id:"leatherdaddy-n", headword:"Leather daddy", pos:"n", pron_us:"/ˈlɛð.ər ˈdæd.i/", pron_uk:"/ˈlɛð.ə ˈdæd.i/",
+   definition:"Queer archetype originating in the gay male community, usually denoting a muscular man dressed in leather attire, often associated with a dominant role in a BDSM relationship.",
+   examples:[
+     {text:"The Leather Daddy is an archetype of idealised masculinity modelled of heterosexuality.", citation:"Hughes, 2017, Archer Magazine"},
+     {text:"I'm also pretty sure that these young slim men are doing each other, not a leather daddy.", citation:"2017, Archer Magazine comments"},
+     {text:"I can acceptably state that as a twink, I am exclusively attracted to masculine leather Daddies because it fits my slender, pale, hairless appearance.", citation:"Hughes, 2017, Archer Magazine"},
+     {text:"When I 'came out', I was relatively late to the game, and I dove headfirst deep into the world of tops, bottoms, verses, bears, subs, doms, otters, leather daddies, twinks, twunks, and jocks (I never realised just how much queer people love their labels!).", citation:"Julian, 2025, Archer Magazine"},
+     {text:"I realised that for many in this room, these tracks are the club anthems, the audio history of growing up an outcast and finding one's tribe under the flashing strobes and sweaty dancefloors, mushed up with semi-clad leather daddies.", citation:"Hanley, 2018, Archer Magazine"}
+   ], cross_refs:["dom","twink"]},
+
+  {id:"masc-n", headword:"masc", pos:"n", pron_us:"/mæsk/", pron_uk:"/mæsk/",
+   definition:"A person who looks or identifies as masculine, mostly used in the lesbian community to describe masculine gender expression, but is also used by other members of the queer community as an identifying term.",
+   examples:[
+     {text:"I don't feel like a man, or present masc, which was true.", citation:"Money, 2020, Archer Magazine"},
+     {text:"I'm bisexual, AFAB, trans masc, and non-binary.", citation:"Sly, 2024, Archer Magazine"},
+     {text:"I also enjoy water aerobics, badminton, and light stretching; low-intensity sports that, I'll admit, don't come across as super 'masc'.", citation:"Baldwin, 2017, Archer Magazine"},
+     {text:"It's a space where you can just be whoever you are, without worrying if you're doing it the right way, or worrying if you're trans enough, femme enough, masc enough, happy enough, or whatever else.", citation:"Anders, 2024, Archer Magazine"},
+     {text:"It's worth noting, of course, that early representation of butch and masc lesbians was not without its problems - queer visibility often came from being the butt of the joke.", citation:"Lupton, 2024, Archer Magazine"}
+   ], cross_refs:["butch","femme"]},
+
+  {id:"otter-n", headword:"otter", pos:"n", pron_us:"/ˈɑt̬.ər/", pron_uk:"/ˈɒt.ə/",
+   definition:"A term mostly used in the gay community, denoting a person of normal or slimmer body type with a lot of body hair.",
+   examples:[
+     {text:"When I 'came out', I was relatively late to the game, and I dove headfirst deep into the world of tops, bottoms, verses, bears, subs, doms, otters, leather daddies, twinks, twunks, and jocks (I never realised just how much queer people love their labels!).", citation:"Julian, 2025, Archer Magazine"},
+     {text:"Bear culture has exploded since then - they even have their own flag, events, and cruises - and at this point, there is a whole glossary of bear vocabulary, including \"cubs\" (younger bears, often with a smaller frame), \"otters\" (a slimmer and less hairy bear), \"grizzly\" (a bear who is large, tall, and usually dominant), and even \"lesbian bears\" (yes, they exist).", citation:"Messman-Rucker, 2026, Out Magazine"}
+   ], cross_refs:["bear","cub"]},
+
+  {id:"popper-n", headword:"popper", pos:"n", pron_us:"/ˈpɑp.ər/", pron_uk:"/ˈpɒp.ə/",
+   definition:"Amyl nitrate, an inhalant sometimes used recreationally as a drug during sex or while partying among the queer community members or outside the community.",
+   examples:[
+     {text:"Double Scorpio began by making poppers in small batches.", citation:"Misuraca, 2021, Archer Magazine"},
+     {text:"This was pre-COVID-19, before I was forced to buy 'poppers' online during Melbourne's lengthy lockdowns.", citation:"Misuraca, 2021, Archer Magazine"},
+     {text:"Amyl, also known as poppers, is used in the queer community.", citation:"Jordan, 2016, Archer Magazine"}
+   ], cross_refs:["tina"]},
+
+  {id:"queen-n", headword:"queen", pos:"n", pron_us:"/kwiːn/", pron_uk:"/kwiːn/",
+   definition:"Short for drag queen, usually denoting a male performer using makeup and clothes to imitate a female persona.",
+   examples:[
+     {text:"Elena is a queen who gets 10s across the board from us.", citation:"Sim, 2026, Out Magazine"},
+     {text:"And the queen who would be eliminated this week?", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"When a queen gets on Drag Race, she's got something to prove.", citation:"Roth, 2014, Queerspace Magazine"},
+     {text:"And in a surprising move, she picked Alaska, the queen who sent her packing last week.", citation:"Crawford, 2016, Queerspace Magazine"}
+   ], cross_refs:["slay","shade","serve"]},
+
+  {id:"queer-n", headword:"queer", pos:"n", pron_us:"/kwɪr/", pron_uk:"/kwɪə/",
+   definition:"The term, originally used to refer to a homosexual person with offensive and derogatory connotations, has since been positively reclaimed and is now used more broadly to denote people of non-heteronormative sexual and gender identities.",
+   examples:[
+     {text:"All ages, all kinds of queers, all genders welcome (allies too)!", citation:"Starker, 2019, Queerspace Magazine"},
+     {text:"What if your only family are the fellow queers who are now banned from gathering?", citation:"Rees, 2023, Archer Magazine"},
+     {text:"In light of this, I ask you, are queers really, finally, sexually liberated?", citation:"Podesta-Diveiro, 2015, Archer Magazine"},
+     {text:"I feel there needs to be a space for the artists, queers, allies", citation:"Welis, 2022, Archer Magazine"},
+     {text:"Lesbian wasn't really right for me, and eventually I found 'queer' and peace there for my sexuality.", citation:"Cook, 2013, Archer Magazine"},
+     {text:"The way she was acting, I wondered if she'd ever met queers in her life.", citation:"Galvin, 2016, Queerspace Magazine"}
+   ], cross_refs:["queer-adj","dyke","folx"]},
+
+  {id:"queer-adj", headword:"queer", pos:"adj", pron_us:"/kwɪr/", pron_uk:"/kwɪə/",
+   definition:"The term, originally describing a homosexual person with offensive and derogatory connotations, has since been positively reclaimed and is now used more broadly to describe people of non-heteronormative sexual and gender identities.",
+   examples:[
+     {text:"Committing to queer love meant allowing safe spaces for our oscillating, ever-changing, ever-fluid, multifaceted identities.", citation:"Zhu, 2023, Archer Magazine"},
+     {text:"We should acknowledge that some kids are queer, some teachers are queer, some families are queer.", citation:"Michael, 2020, Archer Magazine"},
+     {text:"Queer is one of the better terms for the way I conceptualize my sexuality.", citation:"Robinson, 2015, Queerspace Magazine"},
+     {text:"It's incredibly important for queer students to have spaces where they can exist freely and honestly.", citation:"Thomas, 2015, Archer Magazine"},
+     {text:"There was no doubt about it - queer people have unparalleled strength and determination.", citation:"Bak, 2021, Archer Magazine"}
+   ], cross_refs:["queer-n"]},
+
+  {id:"serve-v", headword:"serve", pos:"v", pron_us:"/sɜːrv/", pron_uk:"/sɜːv/",
+   definition:"To present a certain look or persona with confidence, often used in ballroom and drag communities, as well as among other members of the queer community and in mainstream speech.",
+   examples:[
+     {text:"They know how to serve a look.", citation:"Messman-Rucker, 2026, Out Magazine"},
+     {text:"Category Is: Neon Queen Realness. Betty serves Neon Fish realness.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"Even Miss Campbell herself liked what this Naomi was serving.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"It seems she took a page out of Dax's book and served us some glittery Storm realness.", citation:"Crawford, 2016, Queerspace Magazine"}
+   ], cross_refs:["slay","fierce","gag"]},
+
+  {id:"shade-n", headword:"shade", pos:"n", pron_us:"/ʃeɪd/", pron_uk:"/ʃeɪd/",
+   definition:"A subtle, witty insult, originating from ballroom and drag communities.",
+   examples:[
+     {text:"Was she out of line, or would you deem that as fun shade?", citation:"Cole, 2025, Out Magazine"},
+     {text:"And Naomi's video had some genuinely funny moments, throwing shade at Kim's spitty lisp and Clydesdale runway walk.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"The harshest words she spoke were calling Gia Gunn ignorant, which was more of a callout than outright shade anyhow.", citation:"Roth, 2014, Queerspace Magazine"},
+     {text:"All tea, all shade, but no disrespect.", citation:"Henderson, 2026, Queerspace Magazine"},
+     {text:"It comes from insecurity when a queen throws shade.", citation:"Roth, 2014, Queerspace Magazine"}
+   ], cross_refs:["tea","queen"]},
+
+  {id:"slay-v", headword:"slay", pos:"v", pron_us:"/sleɪ/", pron_uk:"/sleɪ/",
+   definition:"Used as praise emphasizing that somebody looks good or is performing well, often used in ballroom and drag communities, although also widely used in mainstream speech.",
+   examples:[
+     {text:"Troye Sivan knows how to slay a red carpet look.", citation:"Cornish, 2026, Out Magazine"},
+     {text:"OMG, slay queen!", citation:"Hartwigsen, 2026, Out Magazine"},
+     {text:"Avant-Garde Film Stars. Naomi slays with this look.", citation:"Crawford, 2016, Queerspace Magazine"},
+     {text:"POC / LGBTQ Cosplayers Are Slaying It, and You Can Too. Don't let anyone tell you how to cosplay.", citation:"Roth, 2019, Queerspace Magazine"},
+     {text:"Stay true to your character, blend your fucking eye shadow, and just fucking slay 'em.", citation:"Roth, 2014, Queerspace Magazine"}
+   ], cross_refs:["fierce","serve"]},
+
+  {id:"stud-n", headword:"stud", pos:"n", pron_us:"/stʌd/", pron_uk:"/stʌd/",
+   definition:"A term originating in the Black lesbian community describing a masculine-looking woman, also used in mainstream speech to describe an attractive male with a good physique.",
+   examples:[
+     {text:"For her, \"stud\" was just another word to throw around, not a term rooted in Black lesbian communities to describe a specific kind of Black masculine woman.", citation:"Hartwigsen, 2026, Out Magazine"},
+     {text:"Both studs have a passion for outside activities and a sense of adventure, so the options are endless for these two.", citation:"Cornish, 2026, Out Magazine"},
+     {text:"We laughed, but when I asked her what \"stud\" actually means, she shrugged and admitted she knew nothing and thought it was just funny.", citation:"Hartwigsen, 2026, Out Magazine"},
+     {text:"One night, my friend Niomy told me she was joking around with men on Omegle, asking them if they were \"studs\" just to mess with them.", citation:"Hartwigsen, 2026, Out Magazine"}
+   ], cross_refs:["butch","masc"]},
+
+  {id:"sashay-v", headword:"sashay", pos:"v", pron_us:"/sæˈʃeɪ/", pron_uk:"/saˈʃeɪ/",
+   definition:"To walk usually confidently and dramatically, mostly used in ballroom and drag communities.",
+   examples:[
+     {text:"Certain queens had to sashay away from RuPaul's Drag Race after lip syncing for their lives for the very first time.", citation:"Sim, 2026, Out Magazine"},
+     {text:"Scaredy Kat sashays away on Drag Race UK.", citation:"Edward, 2010, Queerspace Magazine"},
+     {text:"In the end, Mama Ru tells Kenya to stay, and asks Briar to sashay away.", citation:"Sim, 2026, Out Magazine"},
+     {text:"Both queens murdered that lip sync, but Marcia was ultimately told to sashay away.", citation:"Sim, 2026, Out Magazine"}
+   ], cross_refs:["queen","slay"]},
+
+  {id:"sub-n", headword:"sub", pos:"n", pron_us:"/sʌb/", pron_uk:"/sʌb/",
+   definition:"Term for a person who is submissive in a relationship or during sex, mostly used in BDSM (bondage, discipline, dominance, submission, sadism, masochism) relationships, and on queer dating platforms to indicate the sexual or relational power dynamic.",
+   examples:[
+     {text:"Do you think a straight guy can make a good bottom and sub for a gay dom?", citation:"Cheves, 2026, Out Magazine"},
+     {text:"As I played my new role of an obedient sub, I finally found the freedom to ask for what I really wanted.", citation:"Hannah, 2020, Archer Magazine"},
+     {text:"However, I have found that I attract a certain type of sexuality-curious and gender-questioning sub; they're specifically drawn to me as a transgender femdom.", citation:"Jezebel, 2025, Archer Magazine"},
+     {text:"Can I be a sub for a gay dom?", citation:"Cheves, 2026, Out Magazine"},
+     {text:"Where the queer body, specifically the gay male body, is so often placed into false dichotomies, like masc/femme, Dom/sub, or top/bottom.", citation:"Nocera, 2017, Archer Magazine"}
+   ], cross_refs:["dom","bottom-n"]},
+
+  {id:"tea-n", headword:"tea", pos:"n", pron_us:"/tiː/", pron_uk:"/tiː/",
+   definition:"Gossip or insider information, often used in ballroom and drag communities, although also widely used in mainstream speech.",
+   examples:[
+     {text:"But the actual tea that fans were curious about came from Storrie.", citation:"Sim & Messman-Rucker, 2026, Out Magazine"},
+     {text:"And that's the tea, fam.", citation:"Henderson, 2026, Out Magazine"},
+     {text:"The character, played by Nadine Bhabha, received lots of praise as she did what needed to be done and spilled the tea that both Kip and Scott needed to hear at the time.", citation:"Sim, 2025, Out Magazine"}
+   ], cross_refs:["shade","kiki"]},
+
+  {id:"tina-n", headword:"tina", pos:"n", pron_us:"/ˈtiː.nə/", pron_uk:"/ˈtiː.nə/",
+   definition:"Crystal methamphetamine, sometimes used for chemically-induced sex among queer community members or by non-community members as a general drug of choice.",
+   examples:[
+     {text:"Managing crystal meth: Tina and gay men. Tina makes sense as the drug of choice for gay men post-AIDS.", citation:"Holas, 2015, Archer Magazine"},
+     {text:"However, PrEP has also had a profound impact on the sexual health practices of many other groups, including gender non-conforming people, tina users, and sex workers.", citation:"2018, Archer Magazine"},
+     {text:"That correlation between Tina and HIV is vital to our understanding of the drug and the perceived threat it presents to 30 years of HIV prevention campaigns.", citation:"Holas, 2015, Archer Magazine"},
+     {text:"Talking to friends about drug use, I asked men what questions they'd want answered about tina.", citation:"Holas, 2015, Archer Magazine"},
+     {text:"I have a friend in treatment for problematic tina use", citation:"Holas, 2015, Archer Magazine"}
+   ], cross_refs:["popper"]},
+
+  {id:"top-n", headword:"top", pos:"n", pron_us:"/tɑp/", pron_uk:"/tɒp/",
+   definition:"A person who takes the insertive role during anal sex, originally used as a term in the gay male community, but also used by other queer community members to indicate an active role during sex.",
+   examples:[
+     {text:"Contemporary gay culture has 'tops' (the inserter), 'bottoms' (the insertee), and 'versatiles', which are terms that emerged during the post-Stonewall period.", citation:"Kagan, 2016, Archer Magazine"},
+     {text:"They are 'a top' or 'a bottom', and, for them, certain types of power dynamics in the bedroom can be extremely sexy.", citation:"Kagan, 2016, Archer Magazine"},
+     {text:"It takes the dominance of the top to \"awaken\" the bottom's desire by essentially seducing the bottom into submission.", citation:"Cole, 2018, Archer Magazine"},
+     {text:"When I 'came out', I was relatively late to the game, and I dove headfirst deep into the world of tops, bottoms, verses, bears, subs, doms, otters, leather daddies, twinks, twunks, and jocks (I never realised just how much queer people love their labels!).", citation:"Julian, 2025, Archer Magazine"}
+   ], cross_refs:["bottom-n","vers"]},
+
+  {id:"twink-n", headword:"twink", pos:"n", pron_us:"/twɪŋk/", pron_uk:"/twɪŋk/",
+   definition:"A slim, smooth-bodied young man, originally used in the gay male community.",
+   examples:[
+     {text:"I just happen to be a white slim twink.", citation:"2020, Archer Magazine comments"},
+     {text:"It will be the twinks who will ridicule and reject the chubby guy.", citation:"2018, Archer Magazine comments"},
+     {text:"We call young and skinny men 'twinks'; sugary sponge cakes, small and cute, with a creamy filling.", citation:"Lesniara, 2022, Archer Magazine"},
+     {text:"I can acceptably state that as a twink, I am exclusively attracted to masculine leather Daddies because it fits my slender, pale, hairless appearance.", citation:"Hughes, 2017, Archer Magazine"},
+     {text:"Though the majority of the heterosexual community probably won't know what twink means, they know the negative stereotype associated with it.", citation:"S, 2018, Archer Magazine"}
+   ], cross_refs:["twunk","jock"]},
+
+  {id:"twunk-n", headword:"twunk", pos:"n", pron_us:"/twʌŋk/", pron_uk:"/twʌŋk/",
+   definition:"A smooth-bodied young man similar to twink, but usually with a well-built body, originally used in the gay male community.",
+   examples:[
+     {text:"When I 'came out', I was relatively late to the game, and I dove headfirst deep into the world of tops, bottoms, verses, bears, subs, doms, otters, leather daddies, twinks, twunks, and jocks (I never realised just how much queer people love their labels!).", citation:"Julian, 2025, Archer Magazine"},
+     {text:"The iconic scene included a dance number where a faux-version of Nate dances in a gym with a bunch of half-naked twunks and coined the legendary phrase, \"Wait ... is this f*cking play about us?!\"", citation:"Messman-Rucker, 2026, Out Magazine"}
+   ], cross_refs:["twink","jock"]},
+
+  {id:"vers-n", headword:"vers", pos:"n", pron_us:"/vɜːrs/", pron_uk:"/vɜːs/",
+   definition:"Short for versatile: a person who takes both insertive and receptive roles during anal sex, originally used as a term in the gay male community, but also used by other queer community members to indicate both active and passive roles during sex.",
+   examples:[
+     {text:"Top/bottom/vers language is partly a hangover from heteronormative culture, demonstrating the endlessly boring fact that it can be difficult to imagine sexuality outside of the language of gender difference.", citation:"Kagan, 2016, Archer Magazine"},
+     {text:"These vers kings are showing body-ody-ody, in cohabitation, and thrusting bliss.", citation:"Pride staff, 2025, Out Magazine"}
+   ], cross_refs:["top-n","bottom-n"]}
+];
+
+// =====================================================================
+// STORAGE + STATE
+// =====================================================================
+const STORAGE_KEY = "queer-slang-glossary-entries";
+let entries = [];
+let editingId = null;
+
+async function loadEntries() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY, false);
+    if (result && result.value) {
+      entries = JSON.parse(result.value);
+      return;
+    }
+  } catch (e) { /* key not found yet */ }
+  entries = JSON.parse(JSON.stringify(SEED_ENTRIES));
+  await saveEntries();
+}
+
+async function saveEntries() {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(entries), false);
+  } catch (e) {
+    console.error("Storage save failed", e);
+  }
+}
+
+function slugifyId(headword, pos) {
+  const base = headword.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  let id = `${base}-${pos}`;
+  let n = 1;
+  while (entries.some(e => e.id === id)) {
+    id = `${base}-${pos}-${n++}`;
+  }
+  return id;
+}
+
+// =====================================================================
+// RENDER
+// =====================================================================
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+function sortedEntries() {
+  return [...entries].sort((a, b) => {
+    const h = a.headword.localeCompare(b.headword, undefined, {sensitivity:"base"});
+    if (h !== 0) return h;
+    return (a.pos || "").localeCompare(b.pos || "");
+  });
+}
+
+function renderAzRail() {
+  const rail = document.getElementById("azRail");
+  const present = new Set(entries.map(e => e.headword[0].toUpperCase()));
+  rail.innerHTML = "";
+  ALPHABET.forEach(letter => {
+    const btn = document.createElement("button");
+    btn.className = "az-letter";
+    btn.textContent = letter;
+    const has = present.has(letter);
+    btn.disabled = !has;
+    if (has) {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById("letter-" + letter);
+        if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    }
+    rail.appendChild(btn);
+  });
+}
+
+function highlightMatch(text, query) {
+  if (!query) return escapeHtml(text);
+  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return escapeHtml(text);
+  return escapeHtml(text.slice(0,idx)) + "<mark style='background:var(--pink-deep);border-radius:3px;'>" +
+         escapeHtml(text.slice(idx, idx+query.length)) + "</mark>" + escapeHtml(text.slice(idx+query.length));
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function renderEntries(filterQuery = "") {
+  const container = document.getElementById("entriesContainer");
+  const countLine = document.getElementById("countLine");
+  const list = sortedEntries();
+  const q = filterQuery.trim().toLowerCase();
+
+  const filtered = q
+    ? list.filter(e => e.headword.toLowerCase().includes(q) || e.definition.toLowerCase().includes(q))
+    : list;
+
+  countLine.textContent = q
+    ? `${filtered.length} of ${entries.length} entries match "${filterQuery}"`
+    : `${entries.length} entries`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">No entries found. Try a different search, or add this word to the glossary.</div>`;
+    return;
+  }
+
+  let html = "";
+  let currentLetter = "";
+  filtered.forEach(entry => {
+    const letter = entry.headword[0].toUpperCase();
+    if (letter !== currentLetter) {
+      if (currentLetter !== "") html += "";
+      html += `<div class="letter-section" id="letter-${letter}"><div class="letter-heading">${letter}</div>`;
+      currentLetter = letter;
+    }
+    html += renderEntryCard(entry, filterQuery);
+  });
+  container.innerHTML = html;
+
+  container.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => openModal(btn.dataset.edit));
+  });
+  container.querySelectorAll("[data-delete]").forEach(btn => {
+    btn.addEventListener("click", () => deleteEntry(btn.dataset.delete));
+  });
+  container.querySelectorAll("[data-jump]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.getElementById("searchInput").value = chip.dataset.jump;
+      renderEntries(chip.dataset.jump);
+      hideAutocomplete();
+    });
+  });
+}
+
+function renderEntryCard(entry, query) {
+  const examplesHtml = (entry.examples || []).map(ex => `
+    <div class="example-line">${highlightMatch(ex.text, query)} <span class="example-citation">(${escapeHtml(ex.citation)})</span></div>
+  `).join("");
+
+  const crossRefs = (entry.cross_refs || []).map(refId => {
+    const target = entries.find(e => e.id === refId || e.headword.toLowerCase() === refId.toLowerCase());
+    const label = target ? target.headword : refId;
+    return `<span class="chip" data-jump="${escapeHtml(label)}">${escapeHtml(label)}</span>`;
+  }).join("");
+
+  return `
+    <div class="entry-card" id="entry-${entry.id}">
+      <div class="entry-top">
+        <span class="entry-word">${highlightMatch(entry.headword, query)}</span>
+        <span class="entry-pos">${escapeHtml(entry.pos)}</span>
+        <div class="entry-actions">
+          <button class="icon-btn" data-edit="${entry.id}">Edit</button>
+          <button class="icon-btn" data-delete="${entry.id}">Delete</button>
+        </div>
+      </div>
+      <div class="entry-pron">US: ${escapeHtml(entry.pron_us || "")} &nbsp; UK: ${escapeHtml(entry.pron_uk || "")}</div>
+      <div class="entry-def">${highlightMatch(entry.definition, query)}</div>
+      ${examplesHtml ? `<div class="entry-examples">${examplesHtml}</div>` : ""}
+      ${crossRefs ? `<div class="cross-refs"><span class="label">See also</span>${crossRefs}</div>` : ""}
+    </div>
+  `;
+}
+
+// =====================================================================
+// SEARCH + AUTOCOMPLETE
+// =====================================================================
+const searchInput = document.getElementById("searchInput");
+const autocompleteBox = document.getElementById("autocomplete");
+
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value;
+  renderEntries(q);
+  updateAutocomplete(q);
+});
+
+searchInput.addEventListener("blur", () => setTimeout(hideAutocomplete, 150));
+searchInput.addEventListener("focus", () => updateAutocomplete(searchInput.value));
+
+function updateAutocomplete(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) { hideAutocomplete(); return; }
+  const matches = sortedEntries()
+    .filter(e => e.headword.toLowerCase().startsWith(q))
+    .slice(0, 8);
+  if (matches.length === 0) { hideAutocomplete(); return; }
+  autocompleteBox.innerHTML = matches.map(e => `
+    <div class="autocomplete-item" data-goto="${e.id}">
+      <span class="aw">${escapeHtml(e.headword)}</span>
+      <span class="apos">${escapeHtml(e.pos)}</span>
+    </div>
+  `).join("");
+  autocompleteBox.style.display = "block";
+  autocompleteBox.querySelectorAll("[data-goto]").forEach(item => {
+    item.addEventListener("mousedown", () => {
+      const entry = entries.find(e => e.id === item.dataset.goto);
+      searchInput.value = "";
+      renderEntries("");
+      hideAutocomplete();
+      setTimeout(() => {
+        const el = document.getElementById("entry-" + entry.id);
+        if (el) {
+          el.scrollIntoView({behavior:"smooth", block:"center"});
+          el.style.boxShadow = "0 0 0 3px var(--plum)";
+          setTimeout(() => { el.style.boxShadow = ""; }, 1400);
+        }
+      }, 50);
+    });
+  });
+}
+
+function hideAutocomplete() {
+  autocompleteBox.style.display = "none";
+}
+
+// =====================================================================
+// ADD / EDIT / DELETE
+// =====================================================================
+document.getElementById("addEntryBtn").addEventListener("click", () => openModal(null));
+
+async function deleteEntry(id) {
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+  if (!confirm(`Delete "${entry.headword}" (${entry.pos})? This cannot be undone.`)) return;
+  entries = entries.filter(e => e.id !== id);
+  await saveEntries();
+  renderAzRail();
+  renderEntries(searchInput.value);
+}
+
+function openModal(id) {
+  editingId = id;
+  const entry = id ? entries.find(e => e.id === id) : null;
+  const modalRoot = document.getElementById("modalRoot");
+
+  const examples = entry ? entry.examples : [{text:"", citation:""}];
+  const crossRefs = entry ? (entry.cross_refs || []).join(", ") : "";
+
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal">
+        <h2>${entry ? "Edit Entry" : "Add New Entry"}</h2>
+        <div class="field-row">
+          <div class="field">
+            <label>Headword</label>
+            <input id="f-headword" type="text" value="${entry ? escapeHtml(entry.headword) : ""}" placeholder="e.g. shade" />
+          </div>
+          <div class="field" style="flex:0 0 110px;">
+            <label>Part of speech</label>
+            <select id="f-pos">
+              ${["n","v","adj","adv","phrase"].map(p => `<option value="${p}" ${entry && entry.pos===p ? "selected":""}>${p}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>US pronunciation</label>
+            <input id="f-pronus" type="text" value="${entry ? escapeHtml(entry.pron_us||"") : ""}" placeholder="/ʃeɪd/" />
+          </div>
+          <div class="field">
+            <label>UK pronunciation</label>
+            <input id="f-pronuk" type="text" value="${entry ? escapeHtml(entry.pron_uk||"") : ""}" placeholder="/ʃeɪd/" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>Definition</label>
+          <textarea id="f-definition" rows="3">${entry ? escapeHtml(entry.definition) : ""}</textarea>
+        </div>
+        <div class="field" style="margin-bottom:6px;">
+          <label>Examples (corpus quote + citation)</label>
+        </div>
+        <div id="examplesList"></div>
+        <button class="btn btn-outline" id="addExampleBtn" type="button" style="margin-bottom:14px;">+ Add example</button>
+        <div class="field">
+          <label>Cross-references (comma-separated headwords)</label>
+          <input id="f-crossrefs" type="text" value="${escapeHtml(crossRefs)}" placeholder="e.g. bear, otter" />
+        </div>
+        <p class="help-text">Cross-references link to entries with a matching headword. If the word doesn't exist yet, add it as its own entry too.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+          <button class="btn btn-primary" id="saveEntryBtn">${entry ? "Save Changes" : "Add Entry"}</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const examplesList = document.getElementById("examplesList");
+  function renderExampleRows() {
+    examplesList.innerHTML = examples.map((ex, i) => `
+      <div class="example-row">
+        <input type="text" class="ex-text" data-i="${i}" placeholder="Corpus example sentence" value="${escapeHtml(ex.text)}" />
+        <input type="text" class="ex-cite cite-input" data-i="${i}" placeholder="Author, Year, Source" value="${escapeHtml(ex.citation)}" />
+        <button type="button" class="remove-ex" data-i="${i}">&times;</button>
+      </div>
+    `).join("");
+    examplesList.querySelectorAll(".remove-ex").forEach(btn => {
+      btn.addEventListener("click", () => {
+        examples.splice(parseInt(btn.dataset.i), 1);
+        if (examples.length === 0) examples.push({text:"", citation:""});
+        syncExamplesFromInputs();
+        renderExampleRows();
+      });
+    });
+  }
+  function syncExamplesFromInputs() {
+    examplesList.querySelectorAll(".ex-text").forEach(inp => {
+      examples[parseInt(inp.dataset.i)].text = inp.value;
+    });
+    examplesList.querySelectorAll(".ex-cite").forEach(inp => {
+      examples[parseInt(inp.dataset.i)].citation = inp.value;
+    });
+  }
+  renderExampleRows();
+
+  document.getElementById("addExampleBtn").addEventListener("click", () => {
+    syncExamplesFromInputs();
+    examples.push({text:"", citation:""});
+    renderExampleRows();
+  });
+
+  document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+  document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "modalBackdrop") closeModal();
+  });
+
+  document.getElementById("saveEntryBtn").addEventListener("click", async () => {
+    syncExamplesFromInputs();
+    const headword = document.getElementById("f-headword").value.trim();
+    if (!headword) { alert("Please enter a headword."); return; }
+    const pos = document.getElementById("f-pos").value;
+    const definition = document.getElementById("f-definition").value.trim();
+    const pron_us = document.getElementById("f-pronus").value.trim();
+    const pron_uk = document.getElementById("f-pronuk").value.trim();
+    const cross_refs = document.getElementById("f-crossrefs").value
+      .split(",").map(s => s.trim()).filter(Boolean);
+    const cleanExamples = examples.filter(ex => ex.text.trim());
+
+    if (editingId) {
+      const idx = entries.findIndex(e => e.id === editingId);
+      entries[idx] = { ...entries[idx], headword, pos, definition, pron_us, pron_uk, cross_refs, examples: cleanExamples };
+    } else {
+      const id = slugifyId(headword, pos);
+      entries.push({ id, headword, pos, definition, pron_us, pron_uk, cross_refs, examples: cleanExamples });
+    }
+    await saveEntries();
+    closeModal();
+    renderAzRail();
+    renderEntries(searchInput.value);
+  });
+}
+
+function closeModal() {
+  document.getElementById("modalRoot").innerHTML = "";
+  editingId = null;
+}
+
+// =====================================================================
+// INIT
+// =====================================================================
+(async function init() {
+  await loadEntries();
+  renderAzRail();
+  renderEntries("");
+})();
+</script>
+</body>
+</html>
